@@ -1,0 +1,27 @@
+/* Custom CSS Extensions for EthioSpanner Pro Prototype */
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
+
+body {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+@keyframes pulse-soft {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.6; }
+}
+
+.live-indicator {
+    animation: pulse-soft 2s infinite;
+}
+
+/* Custom scrollbar behaviors for the chat simulation drawer */
+.chat-scrollbar::-webkit-scrollbar {
+    width: 4px;
+}
+.chat-scrollbar::-webkit-scrollbar-track {
+    background: #f1f5f9;
+}
+.chat-scrollbar::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border-radius: 4px;
+}

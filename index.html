@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EthioSpanner - Client Portal</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="Style.css">
+</head>
+<body class="bg-slate-50 text-slate-900">
+
+    <div class="bg-slate-900 text-slate-400 text-[11px] px-4 py-1.5 flex justify-between items-center font-mono border-b border-slate-800">
+        <span class="flex items-center gap-1.5"><span class="h-2 w-2 rounded-full bg-blue-500 live-indicator"></span> Client Node Active</span>
+        <span id="auth-status-bar">Status: Browsing Anonymously</span>
+    </div>
+
+    <header class="bg-blue-600 text-white shadow-md sticky top-0 z-50">
+        <div class="max-w-6xl mx-auto px-4 py-3 flex flex-col sm:flex-row justify-between items-center gap-4">
+            <h1 class="text-2xl font-black tracking-tight cursor-pointer" onclick="window.location.reload()">
+                Ethio<span class="text-yellow-300">Spanner</span>
+            </h1>
+
+            <nav class="flex items-center gap-6 text-sm font-semibold">
+                <button onclick="openPricingModal()" class="hover:text-yellow-200 transition">📋 Price Catalog</button>
+                <button id="login-nav-btn" onclick="openLoginModal()" class="bg-blue-700 hover:bg-blue-800 px-4 py-2 rounded-xl transition">Client Login</button>
+                <a href="worker.html" target="_blank" class="bg-yellow-300 hover:bg-yellow-400 text-blue-950 font-black text-xs uppercase tracking-wider px-4 py-2.5 rounded-xl shadow transition">👷 Worker Terminal ➔</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="max-w-6xl mx-auto px-4 py-6 space-y-6">
+        
+        <section class="p-6 bg-gradient-to-br from-blue-700 to-indigo-900 rounded-2xl text-white shadow-xl">
+            <span class="bg-blue-500/40 text-blue-100 text-[10px] font-bold uppercase tracking-widest px-2.5 py-1 rounded-md">Lebawi Hackathon Live Build</span>
+            <h2 class="text-2xl font-black mt-2 mb-1">Vetted Technical Labor On-Demand</h2>
+            <p class="text-blue-100 text-xs max-w-2xl font-medium">Instantly connect with certified plumbers, electricians, satellite installers, and academic tutors across Addis Ababa sub-cities.</p>
+        </section>
+
+        <section class="bg-white p-4 rounded-xl border border-slate-200/80 shadow-sm">
+            <h3 class="text-slate-500 text-[11px] font-bold uppercase tracking-wider mb-2">Filter by Professional Specialty</h3>
+            <div id="category-filter-row" class="flex flex-wrap gap-1.5"></div>
+        </section>
+
+        <section id="telemetry-outbox-drawer" class="hidden p-4 bg-slate-900 text-slate-300 rounded-xl font-mono text-xs border space-y-1">
+            <div class="text-slate-500 font-bold border-b border-slate-800 pb-1 flex justify-between">
+                <span>📡 TELEMETRY INTERCEPT TRANSMISSION</span>
+                <button onclick="document.getElementById('telemetry-outbox-drawer').classList.add('hidden')">&times;</button>
+            </div>
+            <div id="telemetry-log-output" class="text-emerald-400 mt-1"></div>
+        </section>
+
+        <section>
+            <h3 class="text-slate-800 font-black text-lg tracking-tight mb-4">Verified Professional Matchings</h3>
+            <div id="directory-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+        </section>
+    </main>
+
+    <div id="login-modal" class="hidden fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-sm w-full p-6 shadow-2xl border">
+            <div class="flex justify-between items-center mb-4">
+                <h3 class="font-bold text-lg text-slate-900">Sign In to EthioSpanner</h3>
+                <button onclick="closeLoginModal()" class="text-slate-400 text-2xl hover:text-slate-600">&times;</button>
+            </div>
+            <form onsubmit="executeClientMockLogin(event)" class="space-y-4">
+                <div>
+                    <label class="block text-slate-500 text-[10px] font-bold uppercase mb-1">Phone Number</label>
+                    <input type="text" id="login-phone" required value="+251 911 " class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-sm focus:outline-none focus:border-blue-600 focus:bg-white">
+                </div>
+                <div>
+                    <label class="block text-slate-500 text-[10px] font-bold uppercase mb-1">Passcode</label>
+                    <input type="password" required value="••••••••" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-sm focus:outline-none focus:border-blue-600 focus:bg-white">
+                </div>
+                <button type="submit" class="w-full bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold uppercase tracking-wider py-3 rounded-xl transition shadow">
+                    Secure Client Handshake Authenticate
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <div id="chat-modal" class="hidden fixed inset-0 bg-slate-900/40 backdrop-blur-sm z-50 flex justify-end">
+        <div class="bg-white w-full max-w-md h-full flex flex-col shadow-2xl">
+            <div class="bg-blue-600 p-4 text-white flex justify-between items-center">
+                <div>
+                    <h3 id="chat-header-name" class="font-bold text-base">Direct Message Portal</h3>
+                    <p class="text-[11px] text-blue-100">Live communication simulation pipeline</p>
+                </div>
+                <button onclick="closeChat()" class="text-white text-2xl font-light">&times;</button>
+            </div>
+            <div id="chat-body" class="flex-1 p-4 overflow-y-auto space-y-3 bg-slate-50 text-xs chat-scrollbar"></div>
+            <div class="p-3 border-t bg-white flex gap-2">
+                <input type="text" id="chat-input" placeholder="Type message to trigger response logs..." class="flex-1 border rounded-xl px-3 py-2 text-sm focus:outline-none focus:border-blue-600">
+                <button onclick="sendClientChatMessage()" class="bg-blue-600 text-white text-xs font-bold px-4 py-2 rounded-xl shadow">Send</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="review-modal" class="hidden fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-md w-full max-h-[85vh] flex flex-col overflow-hidden shadow-2xl">
+            <div class="p-4 border-b flex justify-between items-center bg-slate-50">
+                <h3 class="font-bold text-slate-900 text-sm">Feedback Portfolio Vault</h3>
+                <button onclick="closeReviewModal()" class="text-slate-400 text-xl">&times;</button>
+            </div>
+            <div class="p-5 overflow-y-auto flex-1 space-y-4">
+                <div id="modal-worker-summary" class="bg-blue-50 border p-4 rounded-xl"></div>
+                <div>
+                    <h4 class="font-bold text-slate-700 text-xs uppercase tracking-wider mb-2">Previous Customer Reviews</h4>
+                    <div id="modal-reviews-list" class="space-y-2"></div>
+                </div>
+                <div class="border-t pt-3 space-y-2">
+                    <h4 class="font-bold text-slate-700 text-xs uppercase tracking-wider">Leave Verification Review</h4>
+                    <div class="flex gap-1 text-xl text-slate-200 shadow-sm w-fit p-1 rounded" id="rating-stars-row">
+                        <span onclick="setRatingScore(1)" class="star-node cursor-pointer">☆</span>
+                        <span onclick="setRatingScore(2)" class="star-node cursor-pointer">☆</span>
+                        <span onclick="setRatingScore(3)" class="star-node cursor-pointer">☆</span>
+                        <span onclick="setRatingScore(4)" class="star-node cursor-pointer">☆</span>
+                        <span onclick="setRatingScore(5)" class="star-node cursor-pointer">☆</span>
+                    </div>
+                    <textarea id="review-text-input" rows="2" placeholder="Input professional metrics evaluations..." class="w-full text-xs border p-3 rounded-xl bg-slate-50 focus:outline-none focus:bg-white"></textarea>
+                    <button onclick="submitReviewAction()" class="w-full bg-blue-600 text-white text-xs font-bold uppercase py-2.5 rounded-xl shadow">Log Feedback Entry</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="pricing-modal" class="hidden fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-md w-full p-5 shadow-2xl">
+            <div class="flex justify-between items-center mb-4 border-b pb-2">
+                <h3 class="font-bold text-base text-slate-900">Addis Ababa Standardized Pricing Matrix</h3>
+                <button onclick="closePricingModal()" class="text-slate-400 text-xl">&times;</button>
+            </div>
+            <table class="w-full text-left text-xs">
+                <thead>
+                    <tr class="bg-slate-50 border-b text-slate-500 font-bold uppercase"><th class="p-2">Task</th><th class="p-2">Category</th><th class="p-2">Rate Range</th></tr>
+                </thead>
+                <tbody class="divide-y text-slate-600">
+                    <tr><td class="p-2 font-bold text-slate-900">Eutelsat Realignment</td><td class="p-2">Satellite Tech</td><td class="p-2 text-blue-600 font-bold">700 - 1,200 ETB</td></tr>
+                    <tr><td class="p-2 font-bold text-slate-900">Water Line Leak Repair</td><td class="p-2">Plumber</td><td class="p-2 text-blue-600 font-bold">600 - 1,500 ETB</td></tr>
+                    <tr><td class="p-2 font-bold text-slate-900">Circuit Troubleshooting</td><td class="p-2">Electrician</td><td class="p-2 text-blue-600 font-bold">400 - 900 ETB</td></tr>
+                    <tr><td class="p-2 font-bold text-slate-900">National Exam Tutoring</td><td class="p-2">Tutors</td><td class="p-2 text-blue-600 font-bold">400 - 600 ETB/hr</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <script src="Script.js"></script>
+</body>
+</html>
